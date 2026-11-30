@@ -16,7 +16,19 @@ Get the latest version from the [releases page](https://github.com/UCProjects/Un
 
 On Linux, make the AppImage executable (`chmod +x`) and run it.
 
-The builds are not code-signed, so Windows SmartScreen or macOS Gatekeeper may warn you the first time you open the app. You can approve it from the warning or from your system's security settings.
+The builds are not code-signed, so Windows SmartScreen may warn you the first time you open the app. Choose "More info", then "Run anyway".
+
+On macOS, install from Terminal. After that, the app updates itself:
+
+```sh
+curl -fsSL https://app.uc.feildmaster.com/install-mac.sh | sh
+```
+
+The app isn't signed by Apple, so if you open a browser download instead, macOS says the app "is damaged and can't be opened". Don't worry: the download is fine. If you use the .dmg, drag UnderScript to Applications, then run this in Terminal after every install or update:
+
+```sh
+xattr -cr /Applications/UnderScript.app
+```
 
 ### Code signing ###
 

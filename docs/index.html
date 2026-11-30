@@ -18,6 +18,9 @@
   --accent: #7c9cff;
   --accent-text: #0d1020;
   --border: #2b2f3b;
+  --warn-bg: #2e2614;
+  --warn-border: #8a6d1f;
+  --warn-text: #f3d68a;
 }
 @media (prefers-color-scheme: light) {
   :root {
@@ -28,6 +31,9 @@
     --accent: #3f5fe0;
     --accent-text: #ffffff;
     --border: #dde0ea;
+    --warn-bg: #fff6dc;
+    --warn-border: #d9a91c;
+    --warn-text: #5c4300;
   }
 }
 * { box-sizing: border-box; }
@@ -125,6 +131,46 @@ img[data-expand]:focus-visible { outline: 3px solid var(--accent); outline-offse
   .bar, .bar.show { transition: none; }
 }
 .note { color: var(--muted); font-size: 0.9rem; margin-top: 12px; }
+.warning {
+  max-width: 560px;
+  margin: 16px auto 0;
+  padding: 12px 16px;
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  border-radius: 8px;
+  color: var(--warn-text);
+  text-align: left;
+  font-size: 0.95rem;
+}
+.warning[hidden] { display: none; }
+.warning p { margin: 0 0 8px; }
+.warning strong { color: inherit; }
+.command {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+.command code {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  padding: 6px 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  white-space: nowrap;
+}
+.command button {
+  padding: 6px 12px;
+  background: var(--surface);
+  border: 1px solid var(--warn-border);
+  border-radius: 6px;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
 section { padding: 56px 0 0; }
 .split {
   display: grid;
@@ -210,6 +256,13 @@ footer { padding-top: 56px; padding-bottom: 48px; color: var(--muted); font-size
   <p class="lead">Play <a href="https://undercards.net/">Undercards</a> with <a href="https://github.com/UCProjects/UnderScript">UnderScript</a> already built in. No browser extension or userscript manager to set up.</p>
   <a class="button download-button" id="download" href="https://github.com/UCProjects/UnderScript-App/releases/latest">Download</a>
   <p class="note" id="download-note">Windows, macOS and Linux</p>
+  <div class="warning" id="mac-warning" role="note" hidden>
+    <p><strong>On a Mac, install from Terminal instead.</strong> The app isn't signed by Apple, so if you open it from a browser download, macOS says it "is damaged and can't be opened". This command installs the latest version without that problem, and the app updates itself after that:</p>
+    <div class="command">
+      <code>curl -fsSL https://app.uc.feildmaster.com/install-mac.sh | sh</code>
+      <button type="button" id="copy-command">Copy</button>
+    </div>
+  </div>
   <div class="hero">
     <img src="images/menu.png" alt="UnderScript App showing the Undercards lobby with the UnderScript menu open" width="1080" height="900">
   </div>
@@ -250,7 +303,8 @@ footer { padding-top: 56px; padding-bottom: 48px; color: var(--muted); font-size
       <a href="https://github.com/UCProjects/UnderScript-App/releases/latest" data-platform="mac"><strong>macOS</strong><span>Apple silicon (.dmg)</span></a>
       <a href="https://github.com/UCProjects/UnderScript-App/releases/latest" data-platform="linux"><strong>Linux</strong><span>AppImage</span></a>
     </div>
-    <p class="note">The builds are not code-signed, so Windows SmartScreen or macOS Gatekeeper may warn you the first time you open the app. You can approve it from the warning or from your system's security settings.</p>
+    <p class="note">The builds are not code-signed, so Windows SmartScreen may warn you the first time you open the app. Choose "More info", then "Run anyway".</p>
+    <p class="note">On macOS, install and update with <code>curl -fsSL https://app.uc.feildmaster.com/install-mac.sh | sh</code> in Terminal. If you use the .dmg instead, macOS says the app "is damaged and can't be opened" because it isn't signed by Apple. Drag UnderScript to Applications, then run <code>xattr -cr /Applications/UnderScript.app</code> after every install or update.</p>
   </section>
 </main>
 
@@ -329,6 +383,17 @@ footer { padding-top: 56px; padding-bottom: 48px; color: var(--muted); font-size
     });
     document.getElementById('download-note').textContent = 'Free and open source';
   };
+
+  if (detect() === 'mac') {
+    const warning = document.getElementById('mac-warning');
+    const copy = document.getElementById('copy-command');
+    warning.hidden = false;
+    copy.addEventListener('click', () => {
+      navigator.clipboard?.writeText(warning.querySelector('code').textContent)
+        .then(() => { copy.textContent = 'Copied'; })
+        .catch(() => {});
+    });
+  }
 
   if (mobile) {
     document.documentElement.classList.add('mobile');
