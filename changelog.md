@@ -1,5 +1,8 @@
 # UnderScript App Changelog
 
+## Version 1.7.2 (2026-11-29)
+1. Fixed updates on macOS: the app downloads new versions again and installs them when you quit
+
 ## Version 1.7.1 (2026-11-12)
 1. You can now install community plugins in the app: click a plugin's download link and the app shows an overview before it installs
 1. Added a plugin manager: it opens when the app starts if you have plugins installed (disableable), from Manage plugins in the right-click menu, or with Ctrl+Shift+P
