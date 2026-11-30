@@ -22,6 +22,7 @@ import { rebuildStale } from './userscript/rebuild.js';
 import { createRequester } from './userscript/request.js';
 import { createStore } from './userscript/store.js';
 import { isOffscreen, offscreenSwitches, offscreenWindowOptions } from './offscreen.js';
+import { downloadMacUpdate, manualUpdate } from './update/mac.js';
 
 const { autoUpdater } = updater;
 
@@ -271,21 +272,30 @@ function createWindow() {
     return { action: 'deny' };
   });
 
-  autoUpdater.autoDownload = true;
-  autoUpdater.autoInstallOnAppQuit = true;
+  autoUpdater.autoDownload = !manualUpdate;
+  autoUpdater.autoInstallOnAppQuit = !manualUpdate;
+  const updateDownloaded = (info) => {
+    toast({
+      title: `UnderScript App Updated: v${info.version}`,
+      notes: Array.isArray(info.releaseNotes) ? info.releaseNotes.map(({ note }) => note).join('') : info.releaseNotes,
+      text: manualUpdate ? 'Quit the app (Cmd+Q) to finish update' : 'Restart App to finish update',
+    });
+  };
   autoUpdater.on('update-available', (info) => {
     toast({
       title: 'UnderScript App Update Available',
       text: `Now downloading v${info.version}`,
     });
-  });
-  autoUpdater.on('update-downloaded', (info) => {
-    toast({
-      title: `UnderScript App Updated: v${info.version}`,
-      notes: Array.isArray(info.releaseNotes) ? info.releaseNotes.map(({ note }) => note).join('') : info.releaseNotes,
-      text: 'Restart App to finish update',
+    if (!manualUpdate) return;
+    downloadMacUpdate().then(() => updateDownloaded(info), (error) => {
+      console.error(error);
+      toast({
+        title: 'UnderScript App update failed',
+        text: `${error?.message ?? error}`,
+      });
     });
   });
+  autoUpdater.on('update-downloaded', updateDownloaded);
   if (app.isPackaged) autoUpdater.checkForUpdates().catch(console.error);
 }
 

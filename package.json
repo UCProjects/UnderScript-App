@@ -44,6 +44,14 @@
       "!scripts",
       "!test"
     ],
+    "mac": {
+      "extraResources": [
+        {
+          "from": "docs/install-mac.sh",
+          "to": "install-mac.sh"
+        }
+      ]
+    },
     "linux": {
       "target": "AppImage",
       "syncDesktopName": true,
