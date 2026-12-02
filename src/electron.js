@@ -15,6 +15,7 @@ import { createInstaller, describeResult } from './userscript/install.js';
 import { createInstalled } from './userscript/installed.js';
 import { createSettings } from './launcher/settings.js';
 import { createConfirmation } from './launcher/confirmWindow.js';
+import { createFindBar } from './find/window.js';
 import { createLauncher } from './launcher/window.js';
 import { loadRegistry, registryWarnings } from './userscript/registry.js';
 import { pruneScript } from './userscript/pending.js';
@@ -112,6 +113,8 @@ function createWindow() {
     }
   }
 
+  const findBar = createFindBar(win);
+
   contextMenu({
     window: win,
     showLookUpSelection: false,
@@ -119,6 +122,9 @@ function createWindow() {
     append: (actions, params, window) => [{
       label: 'Home',
       click: goHome,
+    }, {
+      label: 'Find in page',
+      click: findBar.open,
     }, {
       label: 'Copy page address',
       click: copyAddress,
@@ -173,6 +179,12 @@ function createWindow() {
     } else if (input.alt && input.key === 'Home') {
       event.preventDefault();
       goHome();
+    } else if (command && input.key.toLowerCase() === 'f') {
+      event.preventDefault();
+      findBar.open();
+    } else if (input.key === 'F3' || command && input.key.toLowerCase() === 'g') {
+      event.preventDefault();
+      findBar.step(!input.shift);
     } else if (command && input.key.toLowerCase() === 'l') {
       event.preventDefault();
       copyAddress();

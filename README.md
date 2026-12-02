@@ -73,12 +73,14 @@ On macOS, use Cmd where this table says Ctrl.
 | Esc | Open the UnderScript menu (not while typing in a field) |
 | F5 or Ctrl+R | Reload the page |
 | F11 | Toggle fullscreen |
+| Ctrl+F | Find in page |
+| F3 or Ctrl+G | Next match (add Shift for previous), or open find if it is closed |
 | Alt+Home | Go to the Undercards home page |
 | Ctrl+L | Copy the page address |
 | Ctrl+Shift+P | Open the plugin manager |
 | F12 or Ctrl+Shift+I | Open DevTools |
 
-Right-click anywhere for the app's menu: Home, Copy page address, Toggle fullscreen, Manage plugins and Open DevTools. On the Game and Spectate pages the game uses right-click itself, so hold Shift while you right-click to open the app's menu there.
+Right-click anywhere for the app's menu: Home, Find in page, Copy page address, Toggle fullscreen, Manage plugins and Open DevTools. On the Game and Spectate pages the game uses right-click itself, so hold Shift while you right-click to open the app's menu there.
 
 ## Privacy and safety ##
 

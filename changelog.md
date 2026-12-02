@@ -1,5 +1,8 @@
 # UnderScript App Changelog
 
+## Unreleased
+1. Added find in page: press Ctrl+F or pick Find in page from the right-click menu, then Enter or F3 for the next match
+
 ## Version 1.7.2 (2026-11-29)
 1. Fixed updates on macOS: the app downloads new versions again and installs them when you quit
 
