@@ -7,7 +7,7 @@
   "type": "module",
   "desktopName": "UnderScript.desktop",
   "scripts": {
-    "start": "electron --trace-warnings .",
+    "start": "electron --trace-warnings . --user-data-dir=.profile",
     "pack": "electron-builder --dir",
     "dist": "electron-builder",
     "postinstall": "electron-builder install-app-deps",
