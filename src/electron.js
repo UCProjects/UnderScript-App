@@ -48,6 +48,18 @@ function trusted(event) {
   return isOrigin(event.senderFrame?.url);
 }
 
+let mainWindow;
+
+function focusApp() {
+  const win = mainWindow && !mainWindow.isDestroyed()
+    ? mainWindow
+    : BrowserWindow.getAllWindows().find((other) => other.isVisible());
+  if (!win) return;
+  if (win.isMinimized()) win.restore();
+  win.show();
+  win.focus();
+}
+
 function createWindow() {
   app.userAgentFallback = app.userAgentFallback.replace(/\s?underscript-app\/\S+/, '');
   const win = new BrowserWindow({
@@ -61,6 +73,7 @@ function createWindow() {
     },
     icon: path.resolve(app.getAppPath(), 'src', 'uc.png'),
   });
+  mainWindow = win;
 
   win.on('closed', () => launcher?.close());
 
@@ -501,6 +514,11 @@ function getLauncher() {
 }
 
 export default async () => {
+  if (!app.requestSingleInstanceLock()) {
+    app.quit();
+    return;
+  }
+  app.on('second-instance', focusApp);
   await app.whenReady();
   await rebuildStale({ installed: getInstalled() }).catch(console.error);
   const shown = getLauncher();
