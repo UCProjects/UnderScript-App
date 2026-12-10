@@ -98,6 +98,22 @@ describe('createBundle', () => {
     assert.equal(sandbox.result, 'object,1,a>b');
   });
 
+  it('lets requires and the script use await, in order', async () => {
+    const bundle = createBundle(
+      { version: '1' },
+      'order.push(await Promise.resolve("script")); window.result = order.join(">");',
+      {
+        requires: [
+          'const order = []; order.push(await Promise.resolve("first"))',
+          'order.push("second")',
+        ],
+      },
+    );
+    const { sandbox } = run(bundle, 'complete');
+    await new Promise(setImmediate);
+    assert.equal(sandbox.result, 'first>second>script');
+  });
+
   it('survives requires that end without a semicolon before the script', () => {
     const bundle = createBundle(
       { version: '1' },
