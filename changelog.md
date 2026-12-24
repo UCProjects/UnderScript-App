@@ -1,9 +1,10 @@
 # UnderScript App Changelog
 
-## Unreleased
-1. Plugins and the libraries they require can now use `await` without wrapping it in an async function
-1. Added find in page: press Ctrl+F or pick Find in page from the right-click menu, then Enter or F3 for the next match
-1. Fixed settings and saved decks sometimes looking reset: opening the app while it is already running now brings the open window forward instead of starting a second copy
+## Version 1.7.3 (2026-12-24)
+Merry Christmas
+1. Added find in page: press Ctrl+F or select Find in page from the context menu
+1. Fixed settings and saved decks sometimes visually resetting
+1. Updated script engine to support top level `await`
 
 ## Version 1.7.2 (2026-11-29)
 1. Fixed updates on macOS: the app downloads new versions again and installs them when you quit
